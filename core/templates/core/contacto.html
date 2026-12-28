@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% block title %}Contacto - Mi Empresa{% endblock %}
+
+{% block content %}
+<section class="mb-4">
+    <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success px-3 py-2 mb-2">
+        Escríbenos
+    </span>
+    <h1 class="fw-bold mb-2">Contacto</h1>
+    <p class="text-muted mx-auto" style="max-width: 580px;">
+        Completa el formulario y te responderemos a la brevedad.
+    </p>
+</section>
+
+<section class="row justify-content-center g-4">
+    <div class="col-12 col-md-9 col-lg-7">
+        <form method="post" class="card card-float p-4 p-md-5 text-start">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_nombre" class="form-label fw-semibold">Nombre</label>
+                <input type="text" id="id_nombre" name="nombre" class="form-control rounded-4 py-2" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_correo" class="form-label fw-semibold">Correo electrónico</label>
+                <input type="email" id="id_correo" name="correo" class="form-control rounded-4 py-2" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_asunto" class="form-label fw-semibold">Asunto</label>
+                <input type="text" id="id_asunto" name="asunto" class="form-control rounded-4 py-2" required>
+            </div>
+            <div class="mb-4">
+                <label for="id_mensaje" class="form-label fw-semibold">Mensaje</label>
+                <textarea id="id_mensaje" name="mensaje" rows="5" class="form-control rounded-4" required></textarea>
+            </div>
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary btn-modern">
+                    <i class="bi bi-send me-1"></i>Enviar mensaje
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-12 col-md-9 col-lg-7">
+        <div class="card card-float p-4">
+            <h2 class="h6 fw-bold mb-3">Canales directos</h2>
+            <div class="d-flex flex-wrap justify-content-center gap-4 text-muted small">
+                <span><i class="bi bi-envelope-fill text-primary me-1"></i>contacto@miempresa.cl</span>
+                <span><i class="bi bi-clock-fill text-info me-1"></i>Lun - Vie, 09:00 - 18:00</span>
+                <a href="{% url 'documentos' %}" class="text-decoration-none">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>Ver PDFs
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
